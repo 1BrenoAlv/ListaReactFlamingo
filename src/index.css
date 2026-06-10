@@ -1,0 +1,307 @@
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-soft: #eef2ff;
+  --text: #273142;
+  --muted: #697386;
+  --heading: #111827;
+  --line: #dce2ea;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --success: #15803d;
+  --danger: #dc2626;
+  --warning: #b45309;
+  --shadow: 0 18px 45px rgba(31, 41, 55, 0.1);
+  --radius: 8px;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 16px;
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+button:hover {
+  background: var(--accent-dark);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.2);
+  transform: translateY(-1px);
+}
+
+a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+img {
+  border-radius: var(--radius);
+  max-width: 100%;
+  object-fit: cover;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+.app-shell {
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 32px 20px 48px;
+}
+
+.app-header {
+  align-items: flex-end;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding: 28px;
+}
+
+.app-header h1,
+.lista-heading h2 {
+  color: var(--heading);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.app-header h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.app-header p,
+.lista-heading p {
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.eyebrow,
+.exercise-number {
+  color: var(--accent);
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.lista-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.lista-nav button {
+  background: #eef2ff;
+  color: var(--accent-dark);
+}
+
+.lista-nav button.active,
+.lista-nav button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.lista-page {
+  display: grid;
+  gap: 22px;
+}
+
+.lista-heading {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.lista-heading h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.exercise-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.exercise-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(31, 41, 55, 0.06);
+  min-height: 180px;
+  overflow: hidden;
+  padding: 22px;
+  text-align: left;
+}
+
+.exercise-card.wide {
+  grid-column: span 2;
+}
+
+.exercise-card h1,
+.exercise-card h2,
+.exercise-card h3 {
+  color: var(--heading);
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+
+.exercise-card h1 {
+  font-size: 1.65rem;
+}
+
+.exercise-card h2 {
+  font-size: 1.35rem;
+}
+
+.exercise-card h3 {
+  font-size: 1.15rem;
+}
+
+.exercise-card p {
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+.exercise-card > div,
+.exercise-card form,
+.exercise-card footer,
+.exercise-card span:not(.exercise-number) {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: block;
+  padding: 14px;
+}
+
+.exercise-card > div + div,
+.exercise-card p + p,
+.exercise-card span:not(.exercise-number) + span:not(.exercise-number) {
+  margin-top: 10px;
+}
+
+.exercise-card img {
+  display: block;
+  height: 120px;
+  width: 120px;
+}
+
+.exercise-card ul,
+.exercise-card ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.exercise-card li {
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+table {
+  border: 0;
+  border-collapse: collapse;
+  overflow: hidden;
+  width: 100%;
+}
+
+thead {
+  background: var(--surface-soft);
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+th {
+  color: var(--heading);
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  color: var(--heading);
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+input {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 10px 12px;
+  width: 100%;
+}
+
+footer {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    padding: 18px 12px 32px;
+  }
+
+  .app-header {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .lista-nav {
+    justify-content: stretch;
+  }
+
+  .lista-nav button {
+    flex: 1 1 120px;
+  }
+
+  .exercise-card.wide {
+    grid-column: auto;
+  }
+}
